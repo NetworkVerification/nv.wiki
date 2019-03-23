@@ -43,6 +43,8 @@ where k0,k1... are the set of keys in the map. Again, this causes an explosion i
 * Use array theory: More suitable for total maps, map operations are natively supported and so expressions don't explode in size. But, complicates encoding of all expressions in the language, map operations cannot be performed over functions that have free variables (maybe this can be worked around?), mapIf will require a quantifier if modeling a total map.
 * Use UF: Similar to the array theory in some sense, but we get more control over the representation and they may work better for partial maps. 
 
+The big drawback is that none of these can represent maps of complex types (i.e. tuples or options), unless they are broken apart piece-wise (which doesn't seem to scale). They can be used for maps where values are booleans though (i.e. for sets).
+
 Sketch of potential implementation of partial maps using UFs, assuming a fixed domain:
 
 1. "Unroll" maps where necessary. For instance, it's not necessary when setting/getting a value but it is when mapping a function (because we have no way to apply a function in the SMT, so it must be inlined):
