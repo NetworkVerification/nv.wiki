@@ -3,7 +3,7 @@ Currently the SMT encoding of NV consists of two different modules, [a translati
 # SmtExpr Encodings
 ## [SmtExpr Boxed Encoding](https://github.com/princedpw/nv/blob/merge-temp/src/smt/SmtExprEncodings.ml#L26)
 
-Prerequisites: [Renaming](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/Renaming.ml), [Inlining](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/Inline.ml), [Record unrolling](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/RecordUnrolling.ml), [https://github.com/princedpw/nv/blob/merge-temp/src/transformations/mapUnrolling/MapUnrolling.ml](Map unrolling)
+Prerequisites: [Renaming](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/Renaming.ml), [Inlining](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/Inline.ml), [Record unrolling](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/RecordUnrolling.ml), [Map unrolling](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/mapUnrolling/MapUnrolling.ml)
 
 The boxed encoding is essentially a straightforward translation from NV to SMT-LIB expressions. It uses the datatype theory, so option types and tuples are translated to custom SMT datatypes for options and pairs. 
 
@@ -13,7 +13,7 @@ The boxed encoding is essentially a straightforward translation from NV to SMT-L
 
 ## [SmtExpr Unboxed Encoding](https://github.com/princedpw/nv/blob/merge-temp/src/smt/SmtExprEncodings.ml#L457)
 
-Prerequisites: [Renaming](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/Renaming.ml), [Inlining](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/Inline.ml), [Record unrolling](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/RecordUnrolling.ml), [https://github.com/princedpw/nv/blob/merge-temp/src/transformations/mapUnrolling/MapUnrolling.ml](Map unrolling),[https://github.com/princedpw/nv/blob/merge-temp/src/transformations/UnboxOptions.ml](Option Unboxing), [Tuple Flattening](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/TupleFlatten.ml)
+Prerequisites: [Renaming](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/Renaming.ml), [Inlining](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/Inline.ml), [Record unrolling](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/RecordUnrolling.ml), [Map unrolling](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/mapUnrolling/MapUnrolling.ml),[Option Unboxing](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/UnboxOptions.ml), [Tuple Flattening](https://github.com/princedpw/nv/blob/merge-temp/src/transformations/TupleFlatten.ml)
 
 The key idea here is to eliminate all instances of complex types such as tuples and options, and to reduce the SMT encoding to just Integers and Booleans. To achieve that, we use the option unboxing (roughly for a value of type option[T], None is translated to (false, default_value T) and Some x is translated to (true, x)) and tuple flattening transformations (roughly does two things: 1. all variables of tuple type are converted to a normal form, i.e. x : int * int ~> (fst x, snd x) and 2. it flattens tuples ((1,2),3) ~> (1,2,3)).
 With these transformations, the compiler to SMT essentially has to deal either with single values or with lists of values where we just have to lift the translation code and not the resulting SMT code.
