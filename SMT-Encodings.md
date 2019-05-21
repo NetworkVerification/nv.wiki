@@ -48,7 +48,8 @@ The idea here is to leverage the flexibility of NV and the ability to do partial
 In particular, instead of building the SRP semantics as above (by using SMT variables), we would like to build NV expressions that captures the SRP semantics, simplify them and then feed them the solver.
 In particular, we create a symbolic NV variable for each node's solution (call it `label(u)`)
 and an NV expression for each node:
-```exp(u) merge u (trans (v1,u) label(v1)) (merge u (trans (v2,u) label(v2)... init(u)))```
+
+`exp(u) merge u (trans (v1,u) label(v1)) (merge u (trans (v2,u) label(v2)... init(u)))`
 
 We then add a constraint that:
 `[|label(u)|] = |exp(u)|]`
