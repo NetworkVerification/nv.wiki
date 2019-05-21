@@ -9,7 +9,7 @@ The boxed encoding is essentially a straightforward translation from NV to SMT-L
 
 + Easy to implement.
 + Readable SMT query.
-- Slow performance. The datatype theory in Z3 seems much slower than Integers+Booleans.
++ Slow performance. The datatype theory in Z3 seems much slower than Integers+Booleans.
 
 ## [SmtExpr Unboxed Encoding](https://github.com/princedpw/nv/blob/merge-temp/src/smt/SmtExprEncodings.ml#L457)
 
@@ -20,8 +20,8 @@ With these transformations, the compiler to SMT essentially has to deal either w
 
 + Fast queries
 + Relying on less SMT theories
-- More stress on normalization due to lot of auxiliary variables and blow-up in the size of expressions
-- More complicated implementation.
++ More stress on normalization due to lot of auxiliary variables and blow-up in the size of expressions
++ More complicated implementation.
 
 # Smt Encodings
 ## [Smt Classic Encoding](https://github.com/princedpw/nv/blob/merge-temp/src/smt/SmtEncodings.ml#L13)
