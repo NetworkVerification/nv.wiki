@@ -1,1 +1,7 @@
-Transformations
+**Transformations**
+
+***
+Renaming
+
+***
+Inlining
