@@ -55,5 +55,12 @@ We then add a constraint that:
 `[|label(u)|] = |exp(u)|]`
 i.e. after partial evaluation the smt variable that corresponds to label(u) should be equal to that expression. Notice, that in this encoding there is much more room for normalization to reduce the size of the expression.
 
-As of right now, this encoding doesn't work with the unboxed SmtExpr encoding (TODO: explain why), we need an extra transformation for this (TODO: expand on this). 
-And its performance is abysmal (I am not sure why, I need to investigate).
+As of right now, this encoding doesn't work with the unboxed SmtExpr encoding.
+Consider the unboxed version of merge, it's going to be a function of the form merge u x1 x2... y1 y2..
+To apply this function to the incoming messages (i.e. the transfer function), these must be in tuple normal-form. That is, they should be an expression of the form (e1,e2,...).
+Otherwise, if it was an expression such as
+`match ... with ...`
+we would not be able to bring to a tuple normal form and do the application.
+Hence we need an extra transformation to do this. 
+
+So far its performance is abysmal (I am not sure why, I need to investigate), will probably do as soon as I implement this new transformation and check it out.
