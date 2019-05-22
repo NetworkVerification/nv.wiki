@@ -42,6 +42,11 @@ And then add the constraints to capture the SRP semantics:
 
 where [| trans(u,v) |] roughly means partially evaluate and then translate to SMT constraints with one of the two methods explained above. 
 
+Finally, we translate the assertion function for each node to SMT constraints, and for each assertion we associate an input variable assert_in(u) with the input (the solution of node u) and an SMT variable assert_result(u) with the result of the assertion function on this node. We require that:
+
+* `[|assert_in(u)|] = label(u)`
+* `[|assert_result(u)|] = false`, i.e. the solver tries to find an assignment to the network variables that violate the assertion. If it fails, then our network is safe (or does not converge).
+
 ## [Smt Functional Encoding](https://github.com/princedpw/nv/blob/merge-temp/src/smt/SmtEncodings.ml#L244)
 
 The idea here is to leverage the flexibility of NV and the ability to do partial evaluation and other transformations to simplify the problem as much as possible before feeding it to the SMT solver.
