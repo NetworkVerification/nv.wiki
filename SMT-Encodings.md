@@ -1,4 +1,4 @@
-Currently the SMT encoding of NV consists of two different modules, [a translation to constraints of the functional language](https://github.com/princedpw/nv/blob/merge-temp/src/smt/SmtExprEncodings.ml), and a [a translation to constraints of the stable routes problem](https://github.com/princedpw/nv/blob/merge-temp/src/smt/SmtEncodings.ml). For each of these two, there are two alternative encodings currently, explained below.
+Currently the SMT encoding of NV consists of two different modules, [a translation to constraints of the functional language](https://github.com/princedpw/nv/blob/merge-temp/src/smt/SmtExprEncodings.ml), and a [translation to constraints of the stable routes problem](https://github.com/princedpw/nv/blob/merge-temp/src/smt/SmtEncodings.ml). For each of these two, there are two alternative encodings currently, explained below.
 
 # SmtExpr Encodings
 ## [SmtExpr Boxed Encoding](https://github.com/princedpw/nv/blob/merge-temp/src/smt/SmtExprEncodings.ml#L26)
