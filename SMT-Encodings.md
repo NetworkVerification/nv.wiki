@@ -35,9 +35,9 @@ Intuitively, we create the following SMT variables:
 
 And then add the constraints to capture the SRP semantics:
 * `trans_in(u,v) = label(u)`, i.e. the input message over edge u,v is the solution of u.
-* `trans_res(u,v) = [| (trans (u,v)).body|], i.e. the result variables for the transfer function are constrained by the expression of the transfer function.
+* `trans_res(u,v) = [| (trans (u,v)).body|]`, i.e. the result variables for the transfer function are constrained by the expression of the transfer function.
 * `x(v,u) = trans_res(u,v)`, i.e. the incoming messages to node v are the results of the transfer function that was applied over the link (u,v).
-* `merge_res(u,x,y) = [| (merge u).body.body |] (takes two arguments, so we apply body twice)
+* `merge_res(u,x,y) = [| (merge u).body.body |]` (takes two arguments, so we apply body twice)
 * `label(u)= fold (fun acc v -> merge_res(u,x(v,u),acc)) (incoming_messages(u)) init(u)`
 
 where [| trans(u,v) |] roughly means partially evaluate and then translate to SMT constraints with one of the two methods explained above. 
