@@ -73,6 +73,7 @@ After fixing a couple bugs in the normalization process, both time to generate t
 
 TODO: Add some benchmarks.
 
+### TODOs
 Going forward these are obvious avenues to explore:
 
 * Reduce the size of the expression to be encoded. NV expressions blow up a lot due to the way record projections and map operations work (through match statements which use long lists of variables/patterns). There are at least two ways to improve upon this:
