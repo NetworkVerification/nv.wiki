@@ -60,7 +60,7 @@ We then add a constraint that:
 `[|label(u)|] = |exp(u)|]`
 i.e. after partial evaluation the smt variable that corresponds to label(u) should be equal to that expression. Notice, that in this encoding there is much more room for normalization to reduce the size of the expression.
 
-As of right now, this encoding doesn't work with the unboxed SmtExpr encoding.
+As of right now, this encoding doesn't work with the unboxed SmtExpr encoding:
 Consider the unboxed version of merge, it's going to be a function of the form merge u x1 x2... y1 y2..
 To apply this function to the incoming messages (i.e. the transfer function), these must be in tuple normal-form. That is, they should be an expression of the form (e1,e2,...).
 Otherwise, if it was an expression such as
@@ -68,4 +68,24 @@ Otherwise, if it was an expression such as
 we would not be able to bring to a tuple normal form and do the application.
 Hence we need an extra transformation to do this. 
 
-So far its performance is abysmal (I am not sure why, I need to investigate), will probably do as soon as I implement this new transformation and check it out.
+### Performance (updated)
+After fixing a couple bugs in the normalization process, both time to generate the SMT encoding and the solver time are significantly reduced compared to the Classic encoding. In most cases when using the Classic(Boxed) encoding Z3 will not even terminate within a sensible time limit, in contrast to the Functional(Boxed) encoding. The Classic(Unboxed), while much faster than Classic(Boxed) is also slower both in encoding time and Z3 time compared to Functional(Boxed). Memory usage is higher with the Functional encoding though, as it produces much larger expressions (probably because let expressions are reduced).
+
+TODO: Add some benchmarks.
+
+Going forward these are obvious avenues to explore:
+
+* Reduce the size of the expression to be encoded. NV expressions blow up a lot due to the way record projections and map operations work (through match statements which use long lists of variables/patterns). There are at least two ways to improve upon this:
+  * The unboxed encoding with a bit more work from the normalizer can do this. For instance a record projection `x.f` is translated to a tuple projection
+   match x with
+   | (..,f,..) -> ...
+An unboxed version would look like:
+   match (x0,x1,...) ->
+   | (..,f,..) -> ..
+and hence with some extra effort from the normalizer we can reduce this trivial match away. These are still not for free.
+  * [Recommended] Introduce (tuple) projection functions as primitives. Then the boxed version can translate them directly to their SMT equivalent (theory of datatypes has projection functions for the tuples) and the unboxed version can trivially erase them. That would be neat to have.
+* Fix the unboxed version, because it enables more reductions as seen above and because the SMT solver seems to be faster when constrained to Bool+Int theory. I implemented the tuple normal-form transformation (all expressions of type TTuple are ETuple) but the size of even the smallest networks is huge and it does not scale.
+Hence the initial plan to do this won't work, however we can try something else: Create the SRP expressions with a boxed encoding, do some partial normalization, unbox them and then do so more partial normalization. This might be a bit complicated, but it does not require the tuple normal-form translation so the size will be kept down.
+
+
+
