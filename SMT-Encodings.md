@@ -69,7 +69,7 @@ we would not be able to bring to a tuple normal form and do the application.
 Hence we need an extra transformation to do this. 
 
 ### Performance (updated)
-After fixing a couple bugs in the normalization process, both time to generate the SMT encoding and the solver time are significantly reduced compared to the Classic encoding. In most cases when using the Classic(Boxed) encoding Z3 will not even terminate within a sensible time limit, in contrast to the Functional(Boxed) encoding. The Classic(Unboxed), while much faster than Classic(Boxed) is also slower both in encoding time and Z3 time compared to Functional(Boxed). Memory usage is higher with the Functional encoding though, as it produces much larger expressions (probably because let expressions are reduced).
+After fixing a couple bugs in the normalization process, functional encoding works again. We cannot yet do the unboxed encoding though and hence SMT performance suffers from this.
 
 TODO: Add some benchmarks.
 
