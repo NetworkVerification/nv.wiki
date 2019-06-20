@@ -3,25 +3,15 @@ NV provides support for OCaml-style records. Records are often more convenient f
 
 ## Record Operations
 NV supports the following operations related to records:
-* Type declaration:
+* Type declaration:   `type rty = { a : int; b : bool; }`
 
-       let rty = { a : int; b : bool; }
+* Creation:        `let r = { a = 0; b = true; } in ...`
 
-* Creation:
+* Projection:         `let x = r.a in ...`
 
-       let r = { a = 0; b = true; } in ...
+* Pattern matching:   `match r with | { a = x; b = _; } -> ...`
 
-* Projection:
-
-       let x = r.a in ...
-
-* Pattern matching:
-
-       match r with | { a = x; b = _; } -> ...
-
-* Selective updating
-    
-       let r' = { r with b = false } in ...
+* Selective updating: `let r' = { r with b = false } in ...`
 
 ## Record Caveats
 In order to ensure that we can easily perform type inference, we require that:
