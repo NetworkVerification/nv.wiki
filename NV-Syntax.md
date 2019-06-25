@@ -69,6 +69,14 @@ Map types are written `dict[<type>, <type>]`. The first type is the type of the 
 
 The key type of a map may not contain another map type; however, the value type can.
 
+Due to the way we encode maps into SMT, NV does not allow arbitrary expressions to be used as keys into a map.
+An expression is allowable as a map key if and only if one of the following is true:
+* It is a constant
+* It has type `tnode` or `tedge`
+* It is a symbolic variable
+
+Hence, arbitrary expressions are only allowed to be used as keys into maps whose key type is `tnode` or `tedge`.
+
 ### Map expressions
 ####
 * `createDict v` creates a map with default value `v`.
