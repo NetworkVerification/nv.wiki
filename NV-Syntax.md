@@ -14,6 +14,9 @@ Users may declare custom types using the keyword `type`, e.g.
 
 All record types must be declared before being used, but otherwise type declarations are useful purely as a convenience for the programmer.
 
+# Expressions
+NV supports OCaml-like let, if, and match statements. Note that if statements must always include an else branch, since NV does not have side effects.
+
 # Base Types
 
 ## Booleans
@@ -32,6 +35,7 @@ NV supports the following integer operations. Each operator must be annotated wi
 * Addition: `10u5 +u5 11u5`
 * Subtraction: (Not currently implemented)
 * Comparison: `x <=u5 17u5`, etc. Supported comparisons are `<, <=, >, >=`.
+* Equality : `10u5 = 5u5`. Note that the equality operator does NOT need a size annotation, as it works for most values (not just ints).
 
 ## Nodes
 NV has a separate type `tnode` for values which represent nodes in the network. Node values are written as integers with suffix 'n', for example, `0n` or `10n`. 
@@ -50,11 +54,38 @@ There is a built-in function `toEdge : tnode -> tnode -> option[tedge]` which, g
 NV supports option types, written as `option[<type>]`, where `<type>` is arbitrary. As in OCaml, the possible values are `Some v` and `None`, where `v` is a value of type `<type>`.
 
 ## Tuples
+Tuple types in NV are written as `(<type>, <type>, ..., <type>)`. Values are written the same way, as `(v1, v2, dots, vn)`. The only way to extract the values of a tuple is via a match statement.
 
 ## Records
+Records are like tuples, except they use strings to index their values. A record type is written `{lab1 : <type>, ..., labn : <type>}`, and values are written the same way. Given a record expression r, the value associated with label `lab` can be retrieved using record projection, written `r.lab`. For detailed information about records, see [[Records]]. 
+
+Note that **all record types must be declared before use**, and that no label may be used more than once (within a type or across types).
 
 ## Maps
+**Map** is the NV term for a dictionary data structure, which associate keys with values. All maps in NV are total.
 
+### Map types
+Map types are written `dict[<type>, <type>]`. The first type is the type of the keys, and the second is the type of the values. The syntax `set[<type>]` is syntactic sugar for `dict[<type>, bool]`.
+
+The key type of a map may not contain another map type; however, the value type can.
+
+### Map expressions
+####
+* `createDict v` creates a map with default value `v`.
+* `m[k]` returns the value associated with key `k` in map `m`.
+* `m[k := e]` returns a map with the key `k` associated with the value of `e`.
+* `map f m` returns a map `m'` such that `m'[k] = f m[k]`.
+* `mapIf pred f m` returns a map `m'` such that `m'[k] = if pred k then f m[k] else m[k]`; that is, it applies `f` to only those values in the map whose _key_ satisfies `pred`. Note that `pred` must be an actual function expression -- it cannot be, e.g., a variable.
+* `combine f m1 m2` returns a map `m'` such that `m'[k] = f m1[k] m2[k]`.
+* `foldNodes f m` may only be used on maps whose key type is `tnode`. It computes `f n1 m[n1] (f n2 m[n2] (... (f nn m[nn]`, where n1 through nn are the nodes in the network. The order of computation is arbitrary.
+* `foldEdges f m` is as `foldNodes`, but the key type must be `tedge`, and the fold is over all edge values in the network.
+
+#### Set expressions
+These expressions are all syntactic sugar for dealing with dictionaries whose value type is `bool`.
+* `{e1, e2, ..., en}` creates a set with entries `e1` through `en`.
+* `s1 union s2` computes the union of sets `s1` and `s2`.
+* `s1 intersect s2` computes the intersection of sets `s1` and `s2`.
+* `filter pred s` computes the subset of `s` whose elements satisfy `pred` (i.e. the set of `e` in `s` such that `pred e` returns `true`).
 
 
 
