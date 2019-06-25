@@ -44,3 +44,5 @@ Imagine we have three symbolic variables that are used as keys at some point: `s
          if symb = symb1 (* value comparison! *) then (* get index 6 *)
          else if symb = symb2 (* value comparison! *) then (* get index 7 *)
          else (* get index 8 *)
+
+Hence if, for example, symb1 and symb2 happened to have the same symbolic value, they would share index 6 (unless their value also happened to be a constant key). In this case index 7 is unused.
