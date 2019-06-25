@@ -27,7 +27,7 @@ and so forth.
 This transformation is made even more potent by tuple unboxing, which separates elements of tuples from each other (treating them as independent variables). This allows Z3 to, for example, focus only on relevant entries in the tuple.
 
 However, this transformation relies on our ability to determine which key are used in advance. To ensure we could do this, we added the restriction that all keys in an NV program must be literals. For example, instead of writing 
-`m[node]`, one would have to write something like `match node with | 0 -> m[0] | 1 -> m[1] | ...`. This is both cumbersome on the programmer, and hinders expressivity since we cannot use, for example, a symbolic variable as a key into a map.
+`m[node]`, one would have to write `match node with | 0 -> m[0] | 1 -> m[1] | ...`. This is both cumbersome on the programmer, and hinders expressivity since we cannot use, for example, a symbolic variable as a key into a map.
 
 ## Adding symbolics
 We extended the map unrolling transformation to handle symbolic keys by noticing that in a given run of a program, a symbolic variable only ever has one value. This means that if we see `m[symb]` in two locations of the program, we know that it's retrieving the value at the same index, even though we don't know which index ahead of time.
@@ -41,6 +41,6 @@ Imagine we have three symbolic variables that are used as keys at some point: `s
         ...
       | k5 -> (* get index 5 *)
       | _ -> 
-         if symb = symb1 (* value comparison *) then (* get index 6 *)
-         else if symb = symb2 (* value comparison *) then (* get index 7 *)
+         if symb = symb1 (* value comparison! *) then (* get index 6 *)
+         else if symb = symb2 (* value comparison! *) then (* get index 7 *)
          else (* get index 8 *)
