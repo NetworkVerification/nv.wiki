@@ -85,8 +85,8 @@ Hence, arbitrary expressions are only allowed to be used as keys into maps whose
 * `map f m` returns a map `m'` such that `m'[k] = f m[k]`.
 * `mapIf pred f m` returns a map `m'` such that `m'[k] = if pred k then f m[k] else m[k]`; that is, it applies `f` to only those values in the map whose _key_ satisfies `pred`. Note that `pred` must be an actual function expression -- it cannot be, e.g., a variable.
 * `combine f m1 m2` returns a map `m'` such that `m'[k] = f m1[k] m2[k]`.
-* `foldNodes f m` may only be used on maps whose key type is `tnode`. It computes `f n1 m[n1] (f n2 m[n2] (... (f nn m[nn]`, where n1 through nn are the nodes in the network. The order of computation is arbitrary.
-* `foldEdges f m` is as `foldNodes`, but the key type must be `tedge`, and the fold is over all edge values in the network.
+* `foldNodes f m acc` may only be used on maps whose key type is `tnode`. It computes `f n1 m[n1] (f n2 m[n2] (... (f nn m[nn] acc))))`, where n1 through nn are the nodes in the network. The order of computation is arbitrary.
+* `foldEdges f m acc` is as `foldNodes`, but the key type must be `tedge`, and the fold is over all edge values in the network.
 
 #### Set expressions
 These expressions are all syntactic sugar for dealing with dictionaries whose value type is `bool`.
