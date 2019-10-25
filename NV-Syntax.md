@@ -12,7 +12,24 @@ Users may declare custom types using the keyword `type`, e.g.
 
         type bool_opt = option[bool]
 
-All record types must be declared before being used, but otherwise type declarations are useful purely as a convenience for the programmer.
+All record types must be declared before being used, but otherwise type declarations are purely a convenience for the programmer.
+
+## Symbolic variables
+A symbolic variable is one whose value is not specified by the user; it is free to take any value of its type (although it can only have one value in a given run of the program). Symbolic variables may be declared using the `symbolic` keyword, followed by a type, e.g.
+```
+symbolic foo : int
+```
+Symbolic variables may also be declared by giving a default value, whose type is inferred. The only difference is that the simulator will use the given value instead of the type's default value. For example,
+```
+symbolic bar = 12
+```
+
+## Require clauses
+To restrict the domain of symbolic variables, the user may use a _require_ clause. These clauses are arbitrary expressions which must evaluate to true at the beginning of the program. For example,
+```
+symbolic foo
+require 0 < foo && foo < 32
+```
 
 # Expressions
 NV supports OCaml-like let, if, and match statements. Note that if statements must always include an else branch, since NV does not have side effects.
