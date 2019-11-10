@@ -12,6 +12,7 @@ i. For example, `let m = solution RIP`. In SMT terms, this should declare a symb
 i. Pros: Can represent different logical levels of connectivity, non-generic algebras need a topology to be meaningful.
 ii. Cons: Modules which use another solution have to map between topologies, makes node and edge types unclear (one type per topology?)
 2. Should we include something like OCaml functors? These let us represent routing algebra combinators in the same language as the algebras.
+3. How should we handle scoping of module elements?
 
 **Thoughts**:
 1. We've talked about generalized assertion functions which take full solutions instead of individual node/attribute pairs. Those would work nicely with this change.
