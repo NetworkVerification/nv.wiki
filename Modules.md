@@ -14,6 +14,7 @@ Pros: Can represent different logical levels of connectivity, non-generic algebr
 Cons: Modules which use another solution have to map between topologies, makes node and edge types unclear (one type per topology?)
 2. Should we include something like OCaml functors? These let us represent routing algebra combinators in the same language as the algebras.
 3. Relatedly, how should we handle NV code with modules (and possibly related things like functors) sprinkled about?
+4. Do we want module signatures?
 
 **Thoughts**:
 1. We've talked about generalized assertion functions which take full solutions instead of individual node/attribute pairs. Those would work nicely with this change.
