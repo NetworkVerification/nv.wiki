@@ -7,6 +7,7 @@ i. For example, `let m = solution RIP`. In SMT terms, this should declare a symb
 3. Users should be able to declare modules, and reference module fields, e.g. `RIP.merge`
 4. We should be able to typecheck modules (and probably also do type inference). We've run into a lot of problems where transformations propagate incorrect types, and being able to spot these automatically would be very helpful. 
 5. It would be nice to allow declarations within modules in an arbitrary order, and try to topologically sort them to check for dependency loops.
+6. It would be nice for modules to be able to represent different "layers" of the network; e.g. one module for RIP and one module for iBGP that have different connections.
 
 **Questions**:
 1. Should modules be able to contain a topology, or should they all reference one overarching topology?
@@ -17,4 +18,5 @@ Cons: Modules which use another solution have to map between topologies, makes n
 4. Do we want module signatures?
 
 **Thoughts**:
-1. We've talked about generalized assertion functions which take full solutions instead of individual node/attribute pairs. Those would work nicely with this change.
+1. We've talked about generalized assertion functions which take full solutions instead of individual node/attribute pairs. Those would work nicely with this change. Yes, we should do them.
+2. Combining a bunch of points: I (personally) would like two different pieces of functionality from modules: first, to be able to define generic algebras (e.g. RIP) independent of topology; second, to be able to represent an entire SRP as a module. Perhaps a natural way to do this is to represent that latter as a module and the former as a functor-like thing which returns a module (when given a topology/init/etc).
