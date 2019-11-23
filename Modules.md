@@ -16,6 +16,7 @@ Cons: Modules which use another solution have to map between topologies, makes n
 2. Should we include something like OCaml functors? These let us represent routing algebra combinators in the same language as the algebras.
 3. Relatedly, how should we handle NV code with modules (and possibly related things like functors) sprinkled about?
 4. Do we want module signatures?
+5. Do we want higher-level metalanguage combinators? Something like that?
 
 **Thoughts**:
 1. We've talked about generalized assertion functions which take full solutions instead of individual node/attribute pairs. Those would work nicely with this change. Yes, we should do them.
