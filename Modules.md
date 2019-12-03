@@ -8,6 +8,7 @@ i. For example, `let m = solution RIP`. In SMT terms, this should declare a symb
 4. We should be able to typecheck modules (and probably also do type inference). We've run into a lot of problems where transformations propagate incorrect types, and being able to spot these automatically would be very helpful. 
 5. It would be nice to allow declarations within modules in an arbitrary order, and try to topologically sort them to check for dependency loops.
 6. It would be nice for modules to be able to represent different "layers" of the network; e.g. one module for RIP and one module for iBGP that have different connections.
+7. It would be nice to have files automatically turned into a module.
 
 **Questions**:
 1. Should modules be able to contain a topology, or should they all reference one overarching topology?
