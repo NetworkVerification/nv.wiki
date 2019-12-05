@@ -9,6 +9,7 @@ i. For example, `let m = solution RIP`. In SMT terms, this should declare a symb
 5. It would be nice to allow declarations within modules in an arbitrary order, and try to topologically sort them to check for dependency loops.
 6. It would be nice for modules to be able to represent different "layers" of the network; e.g. one module for RIP and one module for iBGP that have different connections.
 7. It would be nice to have files automatically turned into a module.
+8. We should be able to have primitives that represent whole program transformations that can't be simply expressed in NV (e.g. slicing, compression) that can be used like functors in an NV program.
 
 **Questions**:
 1. Should modules be able to contain a topology, or should they all reference one overarching topology?
