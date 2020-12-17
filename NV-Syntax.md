@@ -109,7 +109,7 @@ Hence, arbitrary expressions are only allowed to be used as keys into maps whose
 These expressions are all syntactic sugar for dealing with dictionaries whose value type is `bool`.
 * `{e1, e2, ..., en}` creates a set with entries `e1` through `en`.
 * `s1 union s2` computes the union of sets `s1` and `s2`.
-* `s1 intersect s2` computes the intersection of sets `s1` and `s2`.
+* `s1 inter s2` computes the intersection of sets `s1` and `s2`.
 * `filter pred s` computes the subset of `s` whose elements satisfy `pred` (i.e. the set of `e` in `s` such that `pred e` returns `true`).
 
 
