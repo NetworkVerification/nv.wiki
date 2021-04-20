@@ -99,6 +99,7 @@ Hence, arbitrary expressions are only allowed to be used as keys into maps whose
 * `createDict v` creates a map with default value `v`.
 * `m[k]` returns the value associated with key `k` in map `m`.
 * `m[k := e]` returns a map with the key `k` associated with the value of `e`.
+* `{k1 |-> e1; k2 |-> e2; ...; kn |-> en; _ |-> v}` is syntactic sugar for `(createDict v)[k1 := e1][k2 := e2]...[kn := en]`, i.e. creating a map with n key-value pairs. The `_ |-> v` element is required, but the number of additional keys that can be given is arbitrary.
 * `map f m` returns a map `m'` such that `m'[k] = f m[k]`.
 * `mapIf pred f m` returns a map `m'` such that `m'[k] = if pred k then f m[k] else m[k]`; that is, it applies `f` to only those values in the map whose _key_ satisfies `pred`. Note that `pred` must be an actual function expression -- it cannot be, e.g., a variable.
 * `combine f m1 m2` returns a map `m'` such that `m'[k] = f m1[k] m2[k]`.
